@@ -91,6 +91,16 @@ img{max-width:100%;height:auto;display:block}
 .numeros span{font-size:16px;color:var(--cinza)}
 @media (min-width:800px){.numeros ul{grid-template-columns:repeat(4,1fr)}}
 </style>
+<style>
+.anim .rv{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.anim .rv.on{opacity:1;transform:none}
+.anim .bloco li u{transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.anim .bloco.on li u{transform:none}
+.anim .trilho figure{transition:transform .35s ease}
+.anim .trilho figure:hover{transform:translateY(-6px)}
+#prog{position:fixed;left:0;top:0;height:4px;width:100%;background:var(--faixa);transform:scaleX(0);transform-origin:left;z-index:50;pointer-events:none}
+</style>
+<div id="prog" aria-hidden="true"></div>
 <section class="numeros"><div class="wrap"><ul>
 <li><b>224</b><span>páginas em A4, prontas para imprimir</span></li>
 <li><b>14</b><span>disciplinas dos três blocos da prova</span></li>
@@ -273,6 +283,32 @@ trilho.addEventListener("keydown", e => {
   if (e.key === "ArrowRight") trilho.scrollBy({ left: passo(), behavior: "smooth" });
   if (e.key === "ArrowLeft") trilho.scrollBy({ left: -passo(), behavior: "smooth" });
 });
+
+// Animações ao rolar a página (desligadas para quem pede menos movimento no aparelho)
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+  document.documentElement.classList.add("anim");
+  const alvos = document.querySelectorAll(".sec h2, .sec p.lead, .passo, .bloco, .trilho, .faq details, .caixa, .sabe, .numeros li, .leque");
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("on"); io.unobserve(e.target);
+    const b = e.target.matches(".numeros li") && e.target.querySelector("b");
+    if (b && !b.dataset.ok) {
+      b.dataset.ok = 1; const fim = +b.textContent, t0 = performance.now();
+      const tic = t => { const k = Math.min(1, (t - t0) / 900); b.textContent = Math.round(fim * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tic); };
+      requestAnimationFrame(tic);
+    }
+  }), { threshold: .15, rootMargin: "0px 0px -6% 0px" });
+  alvos.forEach(el => {
+    el.classList.add("rv");
+    const irmaos = [...el.parentElement.children].filter(x => x.tagName === el.tagName);
+    el.style.setProperty("--d", Math.min(irmaos.indexOf(el), 5) * 80 + "ms");
+    io.observe(el);
+  });
+  document.querySelectorAll(".bloco li").forEach((li, i) => li.querySelector("u") && li.querySelector("u").style.setProperty("--d", (i % 8) * 60 + 150 + "ms"));
+  const prog = document.getElementById("prog");
+  const rola = () => { const h = document.documentElement; prog.style.transform = "scaleX(" + (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) + ")"; };
+  addEventListener("scroll", rola, { passive: true }); rola();
+}
 </script>
 </body>
 </html>
