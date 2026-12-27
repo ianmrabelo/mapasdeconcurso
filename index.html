@@ -240,6 +240,21 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObse
     a.addEventListener("click",()=>l.scrollBy({left:-passo(),behavior:"smooth"}));
     b.addEventListener("click",()=>l.scrollBy({left:passo(),behavior:"smooth"}));
     l.addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);upd();
+    // anda sozinho, de um lado para o outro; para quando a pessoa mexe
+    const car=l.parentElement; let dir=1, pausa=false, visivel=false, volta=null;
+    const calma=matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const parar=ms=>{pausa=true;clearTimeout(volta);if(ms)volta=setTimeout(()=>pausa=false,ms)};
+    car.addEventListener("mouseenter",()=>parar(0));
+    car.addEventListener("mouseleave",()=>parar(1500));
+    car.addEventListener("focusin",()=>parar(0));
+    car.addEventListener("focusout",()=>parar(1500));
+    ["wheel","touchstart","pointerdown"].forEach(e=>l.addEventListener(e,()=>parar(8000),{passive:true}));
+    if("IntersectionObserver" in window) new IntersectionObserver(es=>visivel=es[0].isIntersecting,{threshold:.35}).observe(car); else visivel=true;
+    if(!calma) setInterval(()=>{
+      if(pausa||!visivel||document.hidden||l.scrollWidth<=l.clientWidth+8)return;
+      if(l.scrollLeft+l.clientWidth>=l.scrollWidth-8)dir=-1; else if(l.scrollLeft<8)dir=1;
+      l.scrollBy({left:dir*passo(),behavior:"smooth"});
+    },3200);
   })();
 </script>
 </body>
