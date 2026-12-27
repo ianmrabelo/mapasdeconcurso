@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mapasdeconcurso.com.br/">
 <meta property="og:image" content="https://mapasdeconcurso.com.br/prf/img/capa.jpg">
-<meta name="theme-color" content="#fbfaff">
+<meta name="theme-color" content="#0b0e1f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -71,7 +71,10 @@ section .intro{max-width:600px}
 .item p{font-size:16px}
 /* materiais */
 .materiais{background:#fff;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
-.lista{display:grid;gap:18px;margin-top:26px}
+.carrossel{position:relative}
+.lista{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:8px 22px 22px;margin:18px -22px 0;scroll-padding-left:22px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.lista::-webkit-scrollbar{display:none}
+.lista>*{flex:0 0 84%;scroll-snap-align:start}
 .produto{display:block;text-decoration:none;background:var(--fundo);border:1px solid var(--linha);border-radius:24px;overflow:hidden;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
 .produto:hover{transform:translateY(-4px);box-shadow:0 24px 40px -24px rgba(20,22,43,.35);border-color:#cfcbe6}
 .produto img{display:block;width:100%;height:auto;aspect-ratio:6/5;object-fit:cover}
@@ -108,11 +111,9 @@ footer a.ig{display:inline-block;margin-top:14px;color:#fff;font-weight:600}
   .hero{padding:80px 0 50px}
   .hero .wrap{grid-template-columns:1.05fr .95fr;gap:40px}
   .grade{grid-template-columns:repeat(3,1fr)}
-  .carrossel{position:relative}
-  .lista{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:8px 4px 26px;margin:18px -4px 0;scrollbar-width:none}
-  .lista::-webkit-scrollbar{display:none}
-  .lista>*{flex:0 0 calc((100% - 36px)/2.35);scroll-snap-align:start}
-  .seta{position:absolute;top:38%;z-index:3;width:52px;height:52px;border-radius:50%;border:1px solid var(--linha);background:#fff;color:var(--tinta);display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 26px -12px rgba(20,22,43,.45);transition:transform .15s ease,opacity .2s ease}
+  .lista{gap:18px;padding:8px 4px 26px;margin:18px -4px 0;scroll-padding-left:4px}
+  .lista>*{flex:0 0 calc((100% - 36px)/2.35)}
+  .seta{position:absolute;top:38%;z-index:3;width:52px;height:52px;border-radius:50%;border:1px solid var(--linha);background:var(--card);color:var(--tinta);display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 26px -12px rgba(20,22,43,.45);transition:transform .15s ease,opacity .2s ease}
   .seta:hover{transform:scale(1.07)}
   .seta svg{width:22px;height:22px}
   .seta.ant{left:-22px}.seta.prox{right:-22px}
@@ -126,6 +127,26 @@ footer a.ig{display:inline-block;margin-top:14px;color:#fff;font-weight:600}
   .mapa .ramo{animation:none;stroke-dashoffset:0}.mapa .no{animation:none;opacity:1}
   .btn,.produto{transition:none}
 }
+</style>
+<style id="tema-escuro">
+:root{--tinta:#f3f4ff;--texto:#b7bcd8;--fundo:#0b0e1f;--linha:#262b4a;--card:#141833;--card2:#1a1f40}
+html{color-scheme:dark}
+.topo{background:rgba(11,14,31,.82)}
+.topo nav a,.selo,.btn.s,.seta{background:var(--card);color:var(--tinta)}
+.btn.p{background:linear-gradient(90deg,var(--coral),var(--roxo));color:#fff;box-shadow:0 12px 28px -12px rgba(139,92,246,.7)}
+.tela video{border-color:#262b4a;background:#0b2a5b}
+.tela figcaption{color:#9aa0c0}
+.item,.passos li{background:var(--card)}
+.item .ic{background:var(--card2)!important}
+.materiais{background:#0f1228}
+.produto{background:var(--card)}
+.produto:hover{border-color:#4b4f86;box-shadow:0 24px 40px -24px rgba(0,0,0,.8)}
+.tags span{background:var(--card2);color:var(--tinta)}
+.tags span.preco{background:var(--sol);border-color:var(--sol);color:#14162b}
+.cargo{background:#2f6fd6}
+.embreve{border-color:#3a3f6a}
+.passos li::before{background:linear-gradient(135deg,var(--roxo),var(--ceu));color:#fff}
+footer{background:#070916;color:#9aa0c0;border-top:1px solid var(--linha)}
 </style>
 </head>
 <body>
@@ -235,7 +256,7 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObse
   (function(){
     const l=document.querySelector(".lista"),a=document.querySelector(".seta.ant"),b=document.querySelector(".seta.prox");
     if(!l||!a||!b)return;
-    const passo=()=>{const c=l.firstElementChild;return c?c.getBoundingClientRect().width+18:300};
+    const passo=()=>{const c=l.firstElementChild;return c?c.getBoundingClientRect().width+parseFloat(getComputedStyle(l).columnGap||14):300};
     const upd=()=>{a.disabled=l.scrollLeft<8;b.disabled=l.scrollLeft+l.clientWidth>l.scrollWidth-8};
     a.addEventListener("click",()=>l.scrollBy({left:-passo(),behavior:"smooth"}));
     b.addEventListener("click",()=>l.scrollBy({left:passo(),behavior:"smooth"}));
