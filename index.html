@@ -77,6 +77,7 @@ section .intro{max-width:600px}
 .produto img{display:block;width:100%;height:auto;aspect-ratio:6/5;object-fit:cover}
 .produto .corpo{padding:20px 22px 24px}
 .produto h3{font-size:24px;font-weight:800}
+.novo{display:inline-block;margin-bottom:10px;padding:5px 12px;border-radius:999px;background:var(--coral);color:#fff;font:700 13px Sora,sans-serif;letter-spacing:.02em}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px}
 .tags span{font-size:13px;font-weight:600;color:var(--tinta);background:#fff;border:1px solid var(--linha);border-radius:999px;padding:4px 12px}
 .tags span.preco{background:var(--sol);border-color:var(--sol)}
@@ -105,7 +106,7 @@ footer a.ig{display:inline-block;margin-top:14px;color:#fff;font-weight:600}
   .hero{padding:80px 0 50px}
   .hero .wrap{grid-template-columns:1.05fr .95fr;gap:40px}
   .grade{grid-template-columns:repeat(3,1fr)}
-  .lista{grid-template-columns:1.2fr .8fr}
+  .lista{grid-template-columns:1fr 1fr}.lista>:not(.produto){grid-column:1/-1}
   .passos{grid-template-columns:repeat(3,1fr)}
   section{padding:70px 0}
 }
@@ -150,6 +151,16 @@ Mapas de Concurso</a>
 <h2>Escolha o seu concurso</h2>
 <p class="intro">Cada material segue o edital do concurso e traz um cronograma de estudos.</p>
 <div class="lista">
+<a class="produto rv" href="/receita/">
+<img src="/receita/img/cartao.jpg" width="1200" height="1000" alt="Capa e páginas do PDF Mapas Mentais Receita Federal">
+<div class="corpo">
+<span class="novo">Novo · edital aberto</span>
+<h3>Mapas Mentais Receita Federal</h3>
+<div class="tags"><span>197 páginas</span><span>11 disciplinas</span><span>Cronograma de 11 semanas</span><span class="preco">R$ 20</span></div>
+<p>Para Analista-Tributário, pelo Edital nº 1/2026 (FGV). Prova em 21 de março de 2027, com inscrições até 4 de fevereiro.</p>
+<span class="ir">Ver o material <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+</div>
+</a>
 <a class="produto rv" href="/prf/">
 <img src="/prf/img/capa.jpg" width="1200" height="1000" alt="Capa do PDF Mapas Mentais PRF">
 <div class="corpo">
