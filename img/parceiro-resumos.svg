@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1000" width="1200" height="1000" role="img" aria-label="Resumos para concursos públicos, indicação de parceiro">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a5a3f"/><stop offset="1" stop-color="#173826"/></linearGradient></defs>
+<rect width="1200" height="1000" fill="url(#g)"/><rect y="970" width="1200" height="30" fill="#ffcc29"/>
+<g transform="translate(600,360)"><rect x="-150" y="-170" width="300" height="340" rx="22" fill="#fff"/><rect x="-150" y="-170" width="300" height="70" rx="22" fill="#ffcc29"/><rect x="-150" y="-125" width="300" height="25" fill="#ffcc29"/>
+<g fill="#173826"><rect x="-105" y="-55" width="210" height="18" rx="9"/><rect x="-105" y="-10" width="210" height="18" rx="9"/><rect x="-105" y="35" width="210" height="18" rx="9"/><rect x="-105" y="80" width="130" height="18" rx="9"/></g></g>
+<text x="600" y="680" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="92" fill="#fff">RESUMOS PARA</text>
+<text x="600" y="780" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="92" fill="#ffcc29">CONCURSOS</text>
+<text x="600" y="860" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="600" font-size="40" fill="#dfeee5">Indicação de parceiro</text>
+</svg>
