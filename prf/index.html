@@ -52,8 +52,18 @@ html body{padding-bottom:84px}[id]{scroll-margin-top:52px}
 @media (min-width:760px){body .fixo .btn{flex:0 0 340px;text-align:center}body .fixo span{font-size:24px}}
 @media (prefers-reduced-motion:reduce){.faixa-l,body .fixo .btn{animation:none}}
 </style>
+<style id="faixa-rel">
+.faixa-l{flex-direction:column;gap:5px;padding:9px 10px}
+.faixa-l .rl{display:flex;align-items:center;justify-content:center;gap:9px;font-size:17px}
+.faixa-l .rl b{display:inline-flex;gap:8px;font-variant-numeric:tabular-nums;font-size:18px;padding:3px 10px}
+.faixa-l .rl b i{font-style:normal}
+.faixa-l .of{font-size:15.5px}
+[id]{scroll-margin-top:84px}
+@media (max-width:520px){.faixa-l{gap:4px;padding:8px 6px}.faixa-l .rl{font-size:15px;gap:7px}.faixa-l .rl b{font-size:16px;gap:6px;padding:2px 8px}.faixa-l .of{font-size:13.5px;line-height:1.25}}
+@media (max-width:359px){.faixa-l .rl{font-size:13px;gap:5px}.faixa-l .rl b{font-size:14px;gap:5px;padding:2px 6px}.faixa-l .of{font-size:12px}}
+</style>
 </head>
-<body><a class="faixa-l" href="#oferta"><b>SAIA NA FRENTE</b><span>Comece antes do edital sair</span></a>
+<body><a class="faixa-l" href="#oferta"><span class="rl"><b>SAIA NA FRENTE</b><span>do edital</span></span><span class="of">Comece agora e aproveite os descontos nos materiais extras</span></a>
 
 <style>
 .topo{background:var(--marinho-2);color:#fff}
