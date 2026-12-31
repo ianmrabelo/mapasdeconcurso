@@ -106,17 +106,26 @@ html body{padding-bottom:84px}[id]{scroll-margin-top:52px}
 @media (prefers-reduced-motion:reduce){.faixa-l,body .fixo .btn{animation:none}}
 </style>
 <style id="faixa-rel">
-.faixa-l{flex-direction:column;gap:5px;padding:9px 10px}
-.faixa-l .rl{display:flex;align-items:center;justify-content:center;gap:9px;font-size:17px}
-.faixa-l .rl b{display:inline-flex;gap:8px;font-variant-numeric:tabular-nums;font-size:18px;padding:3px 10px}
-.faixa-l .rl b i{font-style:normal}
-.faixa-l .of{font-size:15.5px}
-[id]{scroll-margin-top:84px}
-@media (max-width:520px){.faixa-l{gap:4px;padding:8px 6px}.faixa-l .rl{font-size:15px;gap:7px}.faixa-l .rl b{font-size:16px;gap:6px;padding:2px 8px}.faixa-l .of{font-size:13.5px;line-height:1.25}}
-@media (max-width:359px){.faixa-l .rl{font-size:13px;gap:5px}.faixa-l .rl b{font-size:14px;gap:5px;padding:2px 6px}.faixa-l .of{font-size:12px}}
+.faixa-l{flex-wrap:nowrap;gap:9px;padding:9px 12px;font-size:17px;white-space:nowrap;overflow:hidden}
+.faixa-l b{flex:none;display:inline-flex;gap:7px;font-variant-numeric:tabular-nums;font-size:17px;padding:2px 9px}
+.faixa-l b i{font-style:normal}
+.faixa-l .fa{flex:none}
+.faixa-l .cp2{display:none}
+[id]{scroll-margin-top:52px}
+@media (max-width:899px){
+.faixa-l{justify-content:flex-start;font-size:15px;padding:8px 0 8px 10px;gap:7px}
+.faixa-l b{font-size:15px;gap:5px;padding:2px 7px}
+.faixa-l .mv{flex:1 1 0;min-width:0;overflow:hidden}
+.faixa-l .tr{display:inline-flex;animation:corre 11s linear infinite;will-change:transform}
+.faixa-l .tr>span{padding-right:34px}
+.faixa-l .cp2{display:inline}
+}
+@media (max-width:359px){.faixa-l{font-size:14px}.faixa-l b{font-size:13.5px;gap:4px}}
+@keyframes corre{to{transform:translateX(-50%)}}
+@media (max-width:899px) and (prefers-reduced-motion:reduce){.faixa-l{flex-wrap:wrap;white-space:normal}.faixa-l .mv{flex:1 1 100%}.faixa-l .tr{animation:none}.faixa-l .cp2{display:none}}
 </style>
 </head>
-<body><a class="faixa-l" href="#oferta"><span class="rl"><b>SAIA NA FRENTE</b><span>do edital</span></span><span class="of">Comece agora e aproveite os descontos nos materiais extras</span></a>
+<body><a class="faixa-l" href="#oferta"><b>SAIA NA FRENTE</b><span class="mv"><span class="tr"><span>do edital. Comece agora e aproveite os descontos nos materiais extras!</span><span class="cp2" aria-hidden="true">do edital. Comece agora e aproveite os descontos nos materiais extras!</span></span></span></a>
 <header class="topo"><div class="wrap"><a href="/">Mapas de Concursos</a><span>Material independente de estudo</span></div></header>
 
 <main>
