@@ -82,8 +82,23 @@ footer{background:var(--azul);color:#c9d6f2;font-size:14px;padding:26px 0 30px}f
 @media (min-width:860px){body{padding-bottom:0}.fixo{display:none}.hero{padding:60px 0 70px}.hero .wrap{grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}.cols{grid-template-columns:1fr 1fr;gap:60px}.uso{grid-template-columns:repeat(3,1fr)}.oferta .wrap{grid-template-columns:1fr 1fr;gap:54px;align-items:center}section{padding:76px 0}.folha{padding:28px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
+<style id="faixa-urg">
+.faixa-l{display:flex;justify-content:center;align-items:center;gap:10px;background:#C4201A;color:#fff;text-decoration:none;text-align:center;padding:11px 12px;font-weight:600;font-size:17px;line-height:1.3;position:sticky;top:0;z-index:20;animation:fx 1.4s ease-in-out infinite}
+.faixa-l b{background:#fff;color:#B01A14;border-radius:5px;padding:2px 9px;font-weight:800;white-space:nowrap}
+.faixa-l:focus-visible{outline:3px solid #fff;outline-offset:-5px}
+@keyframes fx{0%,100%{background:#C4201A}50%{background:#8E0F0B}}
+body .fixo{display:flex!important;justify-content:center;align-items:center;gap:18px}
+body .fixo .btn{animation:pulsa 1.3s ease-in-out infinite;will-change:transform}
+@keyframes pulsa{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(47,111,214,.7)}50%{transform:scale(1.045);box-shadow:0 0 0 13px rgba(47,111,214,0)}}
+html body{padding-bottom:84px}[id]{scroll-margin-top:52px}
+@media (max-width:520px){.faixa-l{gap:8px;font-size:15px;padding:10px 8px}.faixa-l b{padding:2px 7px;font-size:14px}}
+@media (max-width:359px){.faixa-l{font-size:13.5px;gap:6px}.faixa-l b{font-size:12.5px}}
+@media (min-width:760px){body .fixo .btn{flex:0 0 340px;text-align:center}body .fixo span{font-size:24px}}
+@media (prefers-reduced-motion:reduce){.faixa-l,body .fixo .btn{animation:none}}
+</style>
 </head>
-<body>
+<body><a class="faixa-l" href="#oferta"><b id="fd">PROVA EM 21/03</b><span id="ft">Comece hoje!</span></a><script>(function(){var h=new Date().toLocaleDateString("en-CA",{timeZone:"America/Sao_Paulo"}),n=Math.round((Date.parse("2027-03-21")-Date.parse(h))/864e5),b=document.getElementById("fd"),t=document.getElementById("ft");
+if(n>1){b.textContent=n+" DIAS";t.textContent="para a prova. "+(n>30?"Dá tempo se começar hoje!":"Comece hoje!")}else if(n<0){b.parentNode.remove()}})();</script>
 <header class="topo"><div class="wrap"><a href="/">Mapas de Concursos</a><span>Material independente de estudo</span></div></header>
 
 <main>
@@ -132,7 +147,7 @@ footer{background:var(--azul);color:#c9d6f2;font-size:14px;padding:26px 0 30px}f
 </ol></div></section>
 
 <section class="oferta" id="oferta"><div class="wrap">
-<div class="caixa"><p class="valor">R$ 59,90</p><p>Pagamento único</p>
+<div class="caixa" id="oferta"><p class="valor">R$ 59,90</p><p>Pagamento único</p>
 <a class="btn" data-checkout href="https://pay.kiwify.com.br/F3nHb7E">Comprar agora</a>
 <ul><li>5.000 questões, com 5 alternativas</li><li>As 15 disciplinas de Auditor-Fiscal</li><li>Gabarito comentado de todas</li><li>645 páginas em A4, em um único PDF</li><li>Acesso por e-mail assim que o pagamento for confirmado</li><li>7 dias para pedir o dinheiro de volta</li></ul></div>
 <div class="antes"><h2>Antes de comprar</h2><ul>
