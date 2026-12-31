@@ -151,6 +151,36 @@ html{color-scheme:dark}
 footer{background:#070916;color:#9aa0c0;border-top:1px solid var(--linha)}
 </style>
 <style id="alinha-cards">.lista .produto{display:flex;flex-direction:column}.produto .corpo{display:flex;flex-direction:column;align-items:flex-start;flex:1}.produto h3{min-height:2.3em;line-height:1.15;display:flex;align-items:flex-end}.cargo{white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}@media (max-width:480px){.produto .cargo{font-size:13.5px;padding:6px 10px}}.tags{min-height:66px;align-content:flex-start}.produto .ir{margin-top:auto;padding-top:16px}.novo.base{background:#4b4f86}@media (max-width:520px){.cargo{font-size:14px;padding:6px 10px}}.aviso{display:block;max-width:520px;margin-top:24px;padding:16px 20px;border-radius:16px;background:#1c5cc4;color:#fff;text-decoration:none;line-height:1.4}.aviso b{display:block;font:700 18px/1.3 Sora,sans-serif}.aviso:hover{background:#2468d4}.aviso:focus-visible{outline:3px solid #fff;outline-offset:3px}</style>
+<style id="materiais-novo">
+.fil{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:20px 0 4px}
+.fil button{display:flex;flex-direction:column;gap:2px;text-align:left;padding:13px 14px;border-radius:16px;border:1.5px solid var(--linha);background:var(--card);color:var(--tinta);font:700 16px/1.2 Sora,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s ease}
+.fil small{font:500 13px Inter,sans-serif;color:#9aa0c0}
+.fil button[aria-pressed=true]{background:var(--sol);border-color:var(--sol);color:#14162b}
+.fil button[aria-pressed=true] small{color:#3d3a1c}
+.fil button:focus-visible,.ln:focus-visible{outline:3px solid var(--roxo);outline-offset:3px}
+.gr[hidden]{display:none}
+.cg h3{font:800 20px/1.2 Sora,sans-serif;color:var(--tinta);margin:26px 0 2px}
+.cg .pv{font-size:14px;margin:0 0 12px;color:#9aa0c0}
+.lns{display:grid;gap:12px}
+.ln{display:grid;grid-template-columns:112px 1fr;gap:14px;background:var(--card);border:1px solid var(--linha);border-radius:18px;padding:12px;text-decoration:none;transition:border-color .15s ease}
+.ln:hover{border-color:#4b4f86}
+.ln img{display:block;width:112px;height:100%;min-height:112px;object-fit:cover;border-radius:12px}
+.ln[href="/prf/"] img{object-position:4% 50%}.ln[href="/escrevente-tj-sp/"] img{object-position:10% 50%}
+@media (max-width:359px){.ln{grid-template-columns:84px 1fr;gap:12px}.ln img{width:84px}.ln .p i{font-size:16px}.ln .p em{padding:9px 13px}}
+.ln .cp{display:flex;flex-direction:column;min-width:0}
+.ln b{font:700 17px/1.2 Sora,sans-serif;color:var(--tinta)}
+.ln .d{font-size:14px;line-height:1.35;margin:5px 0 10px;color:var(--texto)}
+.ln .p{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto}
+.ln .p i{font:800 18px Sora,sans-serif;color:var(--sol);white-space:nowrap}
+.ln .p em{font:700 14px Sora,sans-serif;color:#fff;background:linear-gradient(90deg,#d9512f,#7c4ae0);padding:10px 18px;border-radius:11px}
+@media (min-width:760px){
+ .fil{grid-template-columns:repeat(6,1fr)}
+ .lns{grid-template-columns:repeat(3,1fr);gap:18px}
+ .ln{grid-template-columns:1fr;align-content:start;grid-template-rows:auto 1fr;padding:14px}
+ .ln img{width:100%;height:auto;aspect-ratio:6/5}
+ .cg h3{font-size:24px;margin-top:34px}
+}
+</style>
 </head>
 <body>
 <div class="topo"><div class="wrap">
@@ -185,226 +215,59 @@ Mapas de Concursos</a>
 <section class="materiais" id="materiais"><div class="wrap">
 <p class="rotulo">Materiais</p>
 <h2>Escolha o seu concurso</h2>
-<p class="intro">Os mapas mentais resumem o edital e trazem um cronograma. As questões servem para treinar. O curso traz a ordem de estudo pronta.</p>
-<div class="carrossel">
-<button class="seta ant" type="button" aria-label="Materiais anteriores" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-<button class="seta prox" type="button" aria-label="Próximos materiais"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-<div class="lista">
-<a class="produto rv" href="/escrevente-tj-sp/">
-<img src="/escrevente-tj-sp/img/cartao.jpg" width="1200" height="1000" alt="Capas dos quatro PDFs do Combo Escrevente TJ-SP">
-<div class="corpo">
-<span class="novo">Novo · prova em 14/03/2027</span>
-<h3>Combo para Escrevente do TJ‑SP</h3>
-<span class="cargo">Cargo: Escrevente do TJ-SP</span>
-<div class="tags"><span>Curso em 25 dias</span><span>3.000 questões</span><span>Mapas mentais</span><span>2 simulados</span><span class="preco">R$ 89,90</span></div>
-<p>Quatro PDFs em uma compra só, pelo Edital nº 02/2026 da Vunesp. Para quem já se inscreveu e quer estudar com ordem pronta.</p>
-<span class="ir">Ver o material <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+<p class="intro">Toque no seu concurso e veja só os materiais dele.</p>
+<div class="fil" role="group" aria-label="Escolha o concurso">
+<button type="button" data-c="receita" aria-controls="c-receita" aria-pressed="true">Receita Federal<small>6 materiais</small></button>
+<button type="button" data-c="banco-central" aria-controls="c-banco-central" aria-pressed="false">Banco Central<small>3 materiais</small></button>
+<button type="button" data-c="seduc-am" aria-controls="c-seduc-am" aria-pressed="false">Seduc-AM<small>3 materiais</small></button>
+<button type="button" data-c="tj-sp" aria-controls="c-tj-sp" aria-pressed="false">TJ-SP<small>1 material</small></button>
+<button type="button" data-c="inss" aria-controls="c-inss" aria-pressed="false">INSS<small>3 materiais</small></button>
+<button type="button" data-c="prf" aria-controls="c-prf" aria-pressed="false">PRF<small>3 materiais</small></button>
 </div>
-</a>
-<a class="produto rv" href="/curso-seduc-am/">
-<img src="/curso-seduc-am/img/cartao.jpg" width="1200" height="1000" alt="Capa e páginas do curso O Edital Inteiro em 20 Dias da Seduc-AM">
-<div class="corpo">
-<span class="novo">Edital aberto</span>
-<h3>O Edital da Seduc‑AM em 20 Dias</h3>
-<span class="cargo">Cargo: Prof. Apoio ao Escolar</span>
-<div class="tags"><span>Curso em PDF</span><span>Casos resolvidos</span><span>118 páginas</span><span class="preco">R$ 79,90</span></div>
-<p>A ordem de estudo pronta para Profissional de Apoio ao Escolar: um assunto por dia, com as leis do Amazonas. Prova em 21/03/2027.</p>
-<span class="ir">Ver o material <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+<div class="gr" id="c-receita" data-c="receita">
+<div class="cg"><h3>Analista-Tributário</h3><p class="pv">Prova em 21/03/2027</p><div class="lns">
+<a class="ln" href="/curso-receita/"><img src="/curso-receita/img/cartao.jpg" width="1200" height="1000" loading="lazy" alt="Capa e páginas do curso O Edital Inteiro em 20 Dias"><span class="cp"><b>Curso em PDF</b><span class="d">Um assunto por dia, em 20 dias · 210 páginas</span><span class="p"><i>R$ 79,90</i><em>Ver</em></span></span></a>
+<a class="ln" href="/questoes-receita/"><img src="/questoes-receita/img/cartao.jpg" width="1200" height="1000" loading="lazy" alt="Capa e páginas do PDF 5.000 Questões Receita Federal"><span class="cp"><b>5.000 questões</b><span class="d">Gabarito comentado · 684 páginas</span><span class="p"><i>R$ 39,90</i><em>Ver</em></span></span></a>
+<a class="ln" href="/receita/"><img src="/receita/img/cartao.jpg" width="1200" height="1000" loading="lazy" alt="Capa e páginas do PDF Mapas Mentais Receita Federal"><span class="cp"><b>Mapas mentais</b><span class="d">197 páginas · 11 disciplinas</span><span class="p"><i>R$ 20</i><em>Ver</em></span></span></a>
+</div></div>
+<div class="cg"><h3>Auditor-Fiscal</h3><p class="pv">Prova em 21/03/2027</p><div class="lns">
+<a class="ln" href="/curso-auditor/"><img src="/curso-auditor/img/cartao.jpg" width="1200" height="1000" loading="lazy" alt="Capa e páginas do curso O Edital Inteiro em 30 Dias"><span class="cp"><b>Curso em PDF</b><span class="d">Um assunto por dia, em 30 dias · 301 páginas</span><span class="p"><i>R$ 99,90</i><em>Ver</em></span></span></a>
+<a class="ln" href="/questoes-auditor/"><img src="/questoes-auditor/img/cartao.jpg" width="1200" height="1000" loading="lazy" alt="Capa e páginas do PDF 5.000 Questões Receita Federal Auditor-Fiscal"><span class="cp"><b>5.000 questões</b><span class="d">Gabarito comentado · 645 páginas</span><span class="p"><i>R$ 59,90</i><em>Ver</em></span></span></a>
+<a class="ln" href="/auditor/"><img src="/auditor/img/cartao.jpg" width="1200" height="1000" loading="lazy" alt="Capa e páginas do PDF Mapas Mentais Receita Federal Auditor-Fiscal"><span class="cp"><b>Mapas mentais</b><span class="d">256 páginas · 15 disciplinas</span><span class="p"><i>R$ 20</i><em>Ver</em></span></span></a>
+</div></div>
 </div>
-</a>
-<a class="produto rv" href="/questoes-seduc-am/">
-<img src="/questoes-seduc-am/img/cartao.jpg" width="1200" height="1000" alt="Capa e páginas do PDF 2.000 Questões Seduc-AM">
-<div class="corpo">
-<span class="novo">Edital aberto</span>
-<h3>2.000 Questões Seduc-AM</h3>
-<span class="cargo">Cargo: Prof. Apoio ao Escolar</span>
-<div class="tags"><span>Múltipla escolha</span><span>Gabarito comentado</span><span>224 páginas</span><span class="preco">R$ 39,90</span></div>
-<p>Para treinar no formato da Cesgranrio, com 722 questões das matérias que valem 60 dos 80 pontos da prova objetiva.</p>
-<span class="ir">Ver o material <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+<div class="gr" id="c-banco-central" data-c="banco-central">
+<div class="cg"><h3>Técnico do Banco Central</h3><p class="pv">Prova prevista para 11/04/2027</p><div class="lns">
+<a class="ln" href="/curso-banco-central/"><img src="/curso-banco-central/img/cartao.jpg" width="1200" height="1000" loading="lazy" alt="Capa e páginas do curso O Edital Inteiro em 20 Dias do Banco Central"><span class="cp"><b>Curso em PDF</b><span class="d">Um assunto por dia, em 20 dias · 136 páginas</span><span class="p"><i>R$ 79,90</i><em>Ver</em></span></span></a>
+<a class="ln" href="/questoes-banco-central/"><img src="/questoes-banco-central/img/cartao.jpg" width="1200" height="1000" loading="lazy" alt="Capa e páginas do PDF 3.000 Questões Banco Central"><span class="cp"><b>3.000 questões</b><span class="d">Gabarito comentado · 361 páginas</span><span class="p"><i>R$ 39,90</i><em>Ver</em></span></span></a>
+<a class="ln" href="/banco-central/"><img src="/banco-central/img/cartao.jpg" width="1200" height="1000" loading="lazy" alt="Capa e páginas do PDF Mapas Mentais Banco Central"><span class="cp"><b>Mapas mentais</b><span class="d">159 páginas · 10 disciplinas</span><span class="p"><i>R$ 20</i><em>Ver</em></span></span></a>
+</div></div>
 </div>
-</a>
-<a class="produto rv" href="/seduc-am/">
-<img src="/seduc-am/img/cartao.jpg" width="1200" height="1000" alt="Capa e páginas do PDF Mapas Mentais Seduc-AM">
-<div class="corpo">
-<span class="novo">Edital aberto</span>
-<h3>Mapas Mentais Seduc-AM</h3>
-<span class="cargo">Cargo: Prof. Apoio ao Escolar</span>
-<div class="tags"><span>110 páginas</span><span>7 matérias</span><span>Cronograma de 7 semanas</span><span class="preco">R$ 20</span></div>
-<p>Um tema por página para revisar o Edital nº 01/2026, com a explicação da prova e o plano de estudo até 21/03/2027.</p>
-<span class="ir">Ver o material <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+<div class="gr" id="c-seduc-am" data-c="seduc-am">
+<div class="cg"><h3>Profissional de Apoio ao Escolar</h3><p class="pv">Prova em 21/03/2027</p><div class="lns">
+<a class="ln" href="/curso-seduc-am/"><img src="/curso-seduc-am/img/cartao.jpg" width="1200" height="1000" loading="lazy" alt="Capa e páginas do curso O Edital Inteiro em 20 Dias da Seduc-AM"><span class="cp"><b>Curso em PDF</b><span class="d">Um assunto por dia, em 20 dias · 118 páginas</span><span class="p"><i>R$ 79,90</i><em>Ver</em></span></span></a>
+<a class="ln" href="/questoes-seduc-am/"><img src="/questoes-seduc-am/img/cartao.jpg" width="1200" height="1000" loading="lazy" alt="Capa e páginas do PDF 2.000 Questões Seduc-AM"><span class="cp"><b>2.000 questões</b><span class="d">Gabarito comentado · 224 páginas</span><span class="p"><i>R$ 39,90</i><em>Ver</em></span></span></a>
+<a class="ln" href="/seduc-am/"><img src="/seduc-am/img/cartao.jpg" width="1200" height="1000" loading="lazy" alt="Capa e páginas do PDF Mapas Mentais Seduc-AM"><span class="cp"><b>Mapas mentais</b><span class="d">110 páginas · 7 matérias</span><span class="p"><i>R$ 20</i><em>Ver</em></span></span></a>
+</div></div>
 </div>
-</a>
-<a class="produto rv" href="/curso-banco-central/">
-<img src="/curso-banco-central/img/cartao.jpg" width="1200" height="1000" alt="Capa e páginas do curso O Edital Inteiro em 20 Dias do Banco Central">
-<div class="corpo">
-<span class="novo">Novo · edital aberto</span>
-<h3>O Edital do Banco Central em 20 Dias</h3>
-<span class="cargo">Cargo: Técnico do Banco Central</span>
-<div class="tags"><span>Curso em PDF</span><span>39 casos resolvidos</span><span>136 páginas</span><span class="preco">R$ 79,90</span></div>
-<p>A ordem de estudo pronta para a prova prevista para 11 de abril de 2027: as 10 disciplinas do edital, com exemplos, casos e redação.</p>
-<span class="ir">Ver o material <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+<div class="gr" id="c-tj-sp" data-c="tj-sp">
+<div class="cg"><h3>Escrevente do TJ-SP</h3><p class="pv">Prova em 14/03/2027</p><div class="lns">
+<a class="ln" href="/escrevente-tj-sp/"><img src="/escrevente-tj-sp/img/cartao.jpg" width="1200" height="1000" loading="lazy" alt="Capas dos quatro PDFs do Combo Escrevente TJ-SP"><span class="cp"><b>Combo completo</b><span class="d">Curso em 25 dias · 3.000 questões · Mapas mentais · 2 simulados</span><span class="p"><i>R$ 89,90</i><em>Ver</em></span></span></a>
+</div></div>
 </div>
-</a>
-<a class="produto rv" href="/questoes-banco-central/">
-<img src="/questoes-banco-central/img/cartao.jpg" width="1200" height="1000" alt="Capa e páginas do PDF 3.000 Questões Banco Central">
-<div class="corpo">
-<span class="novo">Novo · edital aberto</span>
-<h3>3.000 Questões Banco Central</h3>
-<span class="cargo">Cargo: Técnico do Banco Central</span>
-<div class="tags"><span>Múltipla escolha</span><span>Gabarito comentado</span><span>361 páginas</span><span class="preco">R$ 39,90</span></div>
-<p>Para treinar no formato da prova, com 5 alternativas por questão. São as 10 disciplinas do Edital nº 2/2026 (FGV).</p>
-<span class="ir">Ver o material <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+<div class="gr" id="c-inss" data-c="inss">
+<div class="cg"><h3>Técnico do Seguro Social</h3><p class="pv">Edital novo ainda não saiu</p><div class="lns">
+<a class="ln" href="/curso-inss/"><img src="/curso-inss/img/cartao.jpg" width="1200" height="1000" loading="lazy" alt="Capa e páginas do curso O Edital Inteiro em 20 Dias do INSS"><span class="cp"><b>Curso em PDF</b><span class="d">Um assunto por dia, em 20 dias · 138 páginas</span><span class="p"><i>R$ 79,90</i><em>Ver</em></span></span></a>
+<a class="ln" href="/questoes-inss/"><img src="/questoes-inss/img/cartao.jpg" width="1200" height="1000" loading="lazy" alt="Capa e páginas do PDF 4.000 Questões INSS"><span class="cp"><b>4.000 questões</b><span class="d">Gabarito comentado · 275 páginas</span><span class="p"><i>R$ 39,90</i><em>Ver</em></span></span></a>
+<a class="ln" href="/inss/"><img src="/inss/img/cartao.jpg?v=2" width="1200" height="1000" loading="lazy" alt="Capa e páginas do PDF Mapas Mentais INSS"><span class="cp"><b>Mapas mentais</b><span class="d">131 páginas · 74 de Previdência</span><span class="p"><i>R$ 20</i><em>Ver</em></span></span></a>
+</div></div>
 </div>
-</a>
-<a class="produto rv" href="/banco-central/">
-<img src="/banco-central/img/cartao.jpg" width="1200" height="1000" alt="Capa e páginas do PDF Mapas Mentais Banco Central">
-<div class="corpo">
-<span class="novo">Novo · edital aberto</span>
-<h3>Mapas Mentais Banco Central</h3>
-<span class="cargo">Cargo: Técnico do Banco Central</span>
-<div class="tags"><span>159 páginas</span><span>10 disciplinas</span><span>Cronograma de 9 semanas</span><span class="preco">R$ 20</span></div>
-<p>Para Técnico, pelo Edital nº 2/2026 (FGV). Prova prevista para 11 de abril de 2027, com inscrições de 4 de janeiro a 4 de fevereiro.</p>
-<span class="ir">Ver o material <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-</div>
-</a>
-<a class="produto rv" href="/curso-receita/">
-<img src="/curso-receita/img/cartao.jpg" width="1200" height="1000" alt="Capa e páginas do curso O Edital Inteiro em 20 Dias">
-<div class="corpo">
-<span class="novo">Novo · edital aberto</span>
-<h3>O Edital Inteiro em 20 Dias</h3>
-<span class="cargo">Cargo: Analista-Tributário</span>
-<div class="tags"><span>Curso em PDF</span><span>11 disciplinas</span><span>210 páginas</span><span class="preco">R$ 79,90</span></div>
-<p>A ordem de estudo pronta para a prova da Receita Federal de 21 de março de 2027: um assunto por dia, com exemplos e questões comentadas.</p>
-<span class="ir">Ver o material <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-</div>
-</a>
-<a class="produto rv" href="/questoes-receita/">
-<img src="/questoes-receita/img/cartao.jpg" width="1200" height="1000" alt="Capa e páginas do PDF 5.000 Questões Receita Federal">
-<div class="corpo">
-<span class="novo">Novo · edital aberto</span>
-<h3>5.000 Questões Receita Federal</h3>
-<span class="cargo">Cargo: Analista-Tributário</span>
-<div class="tags"><span>Questões inéditas</span><span>Gabarito comentado</span><span>684 páginas</span><span class="preco">R$ 39,90</span></div>
-<p>O edital está aberto: comece a treinar agora para a prova de 21 de março de 2027. São as 11 disciplinas do Edital nº 1/2026 (FGV), com 5 alternativas por questão.</p>
-<span class="ir">Ver o material <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-</div>
-</a>
-<a class="produto rv" href="/receita/">
-<img src="/receita/img/cartao.jpg" width="1200" height="1000" alt="Capa e páginas do PDF Mapas Mentais Receita Federal">
-<div class="corpo">
-<span class="novo">Novo · edital aberto</span>
-<h3>Mapas Mentais Receita Federal</h3>
-<span class="cargo">Cargo: Analista-Tributário</span>
-<div class="tags"><span>197 páginas</span><span>11 disciplinas</span><span>Cronograma de 11 semanas</span><span class="preco">R$ 20</span></div>
-<p>Para Analista-Tributário, pelo Edital nº 1/2026 (FGV). Prova em 21 de março de 2027, com inscrições até 4 de fevereiro.</p>
-<span class="ir">Ver o material <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-</div>
-</a>
-<a class="produto rv" href="/curso-auditor/">
-<img src="/curso-auditor/img/cartao.jpg" width="1200" height="1000" alt="Capa e páginas do curso O Edital Inteiro em 30 Dias">
-<div class="corpo">
-<span class="novo">Novo · edital aberto</span>
-<h3>O Edital Inteiro em 30 Dias</h3>
-<span class="cargo">Cargo: Auditor-Fiscal</span>
-<div class="tags"><span>Curso em PDF</span><span>15 disciplinas</span><span>301 páginas</span><span class="preco">R$ 99,90</span></div>
-<p>A ordem de estudo pronta para a prova da Receita Federal de 21 de março de 2027: um assunto por dia, com exemplos e questões comentadas.</p>
-<span class="ir">Ver o material <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-</div>
-</a>
-<a class="produto rv" href="/questoes-auditor/">
-<img src="/questoes-auditor/img/cartao.jpg" width="1200" height="1000" alt="Capa e páginas do PDF 5.000 Questões Receita Federal Auditor-Fiscal">
-<div class="corpo">
-<span class="novo">Novo · edital aberto</span>
-<h3>5.000 Questões Receita Federal</h3>
-<span class="cargo">Cargo: Auditor-Fiscal</span>
-<div class="tags"><span>15 disciplinas</span><span>Gabarito comentado</span><span>645 páginas</span><span class="preco">R$ 59,90</span></div>
-<p>Casos práticos e cálculos no nível do cargo, com 3.394 questões das específicas: Auditoria, Comércio Internacional, Contabilidade Avançada e mais. Prova em 21 de março de 2027.</p>
-<span class="ir">Ver o material <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-</div>
-</a>
-<a class="produto rv" href="/auditor/">
-<img src="/auditor/img/cartao.jpg" width="1200" height="1000" alt="Capa e páginas do PDF Mapas Mentais Receita Federal Auditor-Fiscal">
-<div class="corpo">
-<span class="novo">Novo · edital aberto</span>
-<h3>Mapas Mentais Receita Federal</h3>
-<span class="cargo">Cargo: Auditor-Fiscal</span>
-<div class="tags"><span>256 páginas</span><span>15 disciplinas</span><span>Cronograma de 9 semanas</span><span class="preco">R$ 20</span></div>
-<p>Para Auditor-Fiscal, pelo Edital nº 1/2026 (FGV), com Auditoria, Comércio Internacional e Contabilidade Avançada. Prova em 21 de março de 2027.</p>
-<span class="ir">Ver o material <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-</div>
-</a>
-<a class="produto rv" href="/curso-prf/">
-<img src="/curso-prf/img/cartao.jpg" width="1200" height="1000" alt="Capa e páginas do curso O Edital Inteiro em 20 Dias da PRF">
-<div class="corpo">
-<span class="novo">Novo</span>
-<h3>O Edital da PRF em 20 Dias</h3>
-<span class="cargo">Cargo: Policial Rodoviário Federal</span>
-<div class="tags"><span>Curso em PDF</span><span>57 casos resolvidos</span><span>132 páginas</span><span class="preco">R$ 79,90</span></div>
-<p>A ordem de estudo pronta para o próximo concurso da PRF: um assunto por dia, com base no último edital (2021). O novo edital ainda não saiu.</p>
-<span class="ir">Ver o material <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-</div>
-</a>
-<a class="produto rv" href="/questoes-prf/">
-<img src="/questoes-prf/img/cartao.jpg" width="1200" height="1000" alt="Capa e páginas do PDF 5.000 Questões PRF">
-<div class="corpo">
-<span class="novo">Novo</span>
-<h3>5.000 Questões PRF</h3>
-<span class="cargo">Cargo: Policial Rodoviário Federal</span>
-<div class="tags"><span>Certo ou errado</span><span>Gabarito comentado</span><span>312 páginas</span><span class="preco">R$ 39,90</span></div>
-<p>Para treinar no formato da última prova, com 994 questões de Legislação de Trânsito. Leis conferidas em dezembro de 2026.</p>
-<span class="ir">Ver o material <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-</div>
-</a>
-<a class="produto rv" href="/prf/">
-<img src="/prf/img/capa.jpg" width="1200" height="1000" alt="Capa do PDF Mapas Mentais PRF">
-<div class="corpo">
-<span class="novo base">Último edital: 2021</span>
-<h3>Mapas Mentais PRF</h3>
-<span class="cargo">Cargo: Policial Rodoviário Federal</span>
-<div class="tags"><span>224 páginas</span><span>14 disciplinas</span><span>Cronograma de 11 semanas</span><span class="preco">R$ 20</span></div>
-<p>Para o concurso da Polícia Rodoviária Federal, com base no último edital publicado (2021). Inclui 56 páginas só de Legislação de Trânsito.</p>
-<span class="ir">Ver o material <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-</div>
-</a>
-<a class="produto rv" href="/curso-inss/">
-<img src="/curso-inss/img/cartao.jpg" width="1200" height="1000" alt="Capa e páginas do curso O Edital Inteiro em 20 Dias do INSS">
-<div class="corpo">
-<span class="novo">Novo</span>
-<h3>O Edital do INSS em 20 Dias</h3>
-<span class="cargo">Cargo: Técnico do Seguro Social</span>
-<div class="tags"><span>Curso em PDF</span><span>42 casos resolvidos</span><span>138 páginas</span><span class="preco">R$ 79,90</span></div>
-<p>A ordem de estudo pronta para o próximo concurso do INSS: um assunto por dia, com base no último edital (2022). O novo edital ainda não saiu.</p>
-<span class="ir">Ver o material <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-</div>
-</a>
-<a class="produto rv" href="/questoes-inss/">
-<img src="/questoes-inss/img/cartao.jpg" width="1200" height="1000" alt="Capa e páginas do PDF 4.000 Questões INSS">
-<div class="corpo">
-<span class="novo">Novo</span>
-<h3>4.000 Questões INSS</h3>
-<span class="cargo">Cargo: Técnico do Seguro Social</span>
-<div class="tags"><span>Certo ou errado</span><span>Gabarito comentado</span><span>275 páginas</span><span class="preco">R$ 39,90</span></div>
-<p>Para treinar no formato da última prova, com 2.167 questões de Previdência e Assistência. Leis conferidas em dezembro de 2026.</p>
-<span class="ir">Ver o material <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-</div>
-</a>
-<a class="produto rv" href="/inss/">
-<img src="/inss/img/cartao.jpg?v=2" width="1200" height="1000" alt="Capa e páginas do PDF Mapas Mentais INSS">
-<div class="corpo">
-<span class="novo">Novo</span>
-<h3>Mapas Mentais INSS</h3>
-<span class="cargo">Cargo: Técnico do Seguro Social</span>
-<div class="tags"><span>131 páginas</span><span>74 de Previdência</span><span>Cronograma de 7 semanas</span><span class="preco">R$ 20</span></div>
-<p>Para o próximo concurso do INSS, com base no último edital (2022) e nas leis atualizadas até 2026. O novo edital ainda não saiu.</p>
-<span class="ir">Ver o material <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-</div>
-</a>
-<div class="embreve rv">
-<div class="pontos"><i style="background:#ff7a59"></i><i style="background:#ffcc29"></i><i style="background:#2fbf7f"></i><i style="background:#2fa8f5"></i><i style="background:#8b5cf6"></i></div>
-<h3>Novos concursos em preparação</h3>
-<p>Estamos montando os mapas de outros editais. Acompanhe pelo Instagram para saber quando sair.</p>
-</div>
-</div>
+<div class="gr" id="c-prf" data-c="prf">
+<div class="cg"><h3>Policial Rodoviário Federal</h3><p class="pv">Edital novo ainda não saiu</p><div class="lns">
+<a class="ln" href="/curso-prf/"><img src="/curso-prf/img/cartao.jpg" width="1200" height="1000" loading="lazy" alt="Capa e páginas do curso O Edital Inteiro em 20 Dias da PRF"><span class="cp"><b>Curso em PDF</b><span class="d">Um assunto por dia, em 20 dias · 132 páginas</span><span class="p"><i>R$ 79,90</i><em>Ver</em></span></span></a>
+<a class="ln" href="/questoes-prf/"><img src="/questoes-prf/img/cartao.jpg" width="1200" height="1000" loading="lazy" alt="Capa e páginas do PDF 5.000 Questões PRF"><span class="cp"><b>5.000 questões</b><span class="d">Gabarito comentado · 312 páginas</span><span class="p"><i>R$ 39,90</i><em>Ver</em></span></span></a>
+<a class="ln" href="/prf/"><img src="/prf/img/capa.jpg" width="1200" height="1000" loading="lazy" alt="Capa do PDF Mapas Mentais PRF"><span class="cp"><b>Mapas mentais</b><span class="d">224 páginas · 14 disciplinas</span><span class="p"><i>R$ 20</i><em>Ver</em></span></span></a>
+</div></div>
 </div>
 </div></section>
 
@@ -435,30 +298,14 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObse
 }
 
 (function(){var v=document.querySelector('.tela video');if(!v)return;if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.removeAttribute('autoplay');v.pause();v.controls=true;}})();
-  (function(){
-    const l=document.querySelector(".lista"),a=document.querySelector(".seta.ant"),b=document.querySelector(".seta.prox");
-    if(!l||!a||!b)return;
-    const passo=()=>{const c=l.firstElementChild;return c?c.getBoundingClientRect().width+parseFloat(getComputedStyle(l).columnGap||14):300};
-    const upd=()=>{a.disabled=l.scrollLeft<8;b.disabled=l.scrollLeft+l.clientWidth>l.scrollWidth-8};
-    a.addEventListener("click",()=>{l.dispatchEvent(new Event("pointerdown"));l.scrollBy({left:-passo(),behavior:"smooth"})});
-    b.addEventListener("click",()=>{l.dispatchEvent(new Event("pointerdown"));l.scrollBy({left:passo(),behavior:"smooth"})});
-    l.addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);upd();
-    // anda sozinho, de um lado para o outro; para quando a pessoa mexe
-    const car=l.parentElement; let dir=1, pausa=false, visivel=false, volta=null;
-    const calma=matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const parar=ms=>{pausa=true;clearTimeout(volta);if(ms)volta=setTimeout(()=>pausa=false,ms)};
-    car.addEventListener("mouseenter",()=>parar(0));
-    car.addEventListener("mouseleave",()=>parar(1500));
-    car.addEventListener("focusin",()=>parar(0));
-    car.addEventListener("focusout",()=>parar(1500));
-    ["wheel","touchstart","pointerdown"].forEach(e=>l.addEventListener(e,()=>parar(8000),{passive:true}));
-    if("IntersectionObserver" in window) new IntersectionObserver(es=>visivel=es[0].isIntersecting,{threshold:.35}).observe(car); else visivel=true;
-    if(!calma) setInterval(()=>{
-      if(pausa||!visivel||document.hidden||l.scrollWidth<=l.clientWidth+8)return;
-      if(l.scrollLeft+l.clientWidth>=l.scrollWidth-8)dir=-1; else if(l.scrollLeft<8)dir=1;
-      l.scrollBy({left:dir*passo(),behavior:"smooth"});
-    },3200);
-  })();
+(function(){
+  var b=[].slice.call(document.querySelectorAll(".fil button")),g=[].slice.call(document.querySelectorAll(".gr"));
+  function abre(k){if(!b.some(function(x){return x.dataset.c===k}))return false;
+    b.forEach(function(x){x.setAttribute("aria-pressed",x.dataset.c===k)});g.forEach(function(x){x.hidden=x.dataset.c!==k});return true}
+  b.forEach(function(x){x.addEventListener("click",function(){abre(x.dataset.c);history.replaceState(null,"","#"+x.dataset.c)})});
+  function doLink(){if(abre(location.hash.slice(1)))document.getElementById("materiais").scrollIntoView();}
+  abre("receita");doLink();addEventListener("hashchange",doLink);
+})();
 </script>
 </body>
 </html>
